@@ -1,4 +1,6 @@
-# COUNT VISION AI — Présentation officielle de l'application
+<p align="center"><img src="logo.png" alt="Logo Compteur IA — COUNT VISION AI" width="220"></p>
+
+<h1 align="center">COUNT VISION AI — Présentation officielle de l'application</h1>
 
 **COUNT VISION AI** est une application intelligente de comptage visuel qui permet de compter automatiquement des objets et des articles à partir de photographies, en utilisant un échantillon de référence et des techniques de vision par ordinateur.
 
@@ -79,4 +81,6 @@ L'image reste dans le navigateur : rien n'est téléversé. L'application foncti
 
 - `index.html` — l'application complète (HTML + CSS + JavaScript), autonome et hors ligne.
 - `presentation.html` — la présentation officielle mise en page.
+- `logo.png` — le logo officiel (512 × 512, fond transparent).
+- `favicon.png` — l'icône d'onglet du navigateur.
 - `README.md` — cette notice.
