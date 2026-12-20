@@ -77,10 +77,19 @@ L'ambition est de faire de cette application un outil pratique de comptage utili
 
 L'image reste dans le navigateur : rien n'est téléversé. L'application fonctionne aussi hors ligne à partir du fichier `index.html`.
 
+### Installer sur Android (sans APK)
+
+1. Ouvrir https://issatenor2023-ui.github.io/count-vision-ai/ dans **Chrome** sur le téléphone.
+2. Appuyer sur le bouton **« Installer l'application »** en haut (ou menu ⋮ → **Installer l'application** / **Ajouter à l'écran d'accueil**).
+3. L'icône Compteur IA s'ajoute à l'écran d'accueil ; l'application s'ouvre en plein écran et fonctionne hors ligne.
+
+Il n'y a pas de fichier APK : l'application est une PWA (manifeste + service worker), installée directement par Chrome.
+
 ## Fichiers du dépôt
 
 - `index.html` — l'application complète (HTML + CSS + JavaScript), autonome et hors ligne.
 - `presentation.html` — la présentation officielle mise en page.
 - `logo.png` — le logo officiel (512 × 512, fond transparent).
 - `favicon.png` — l'icône d'onglet du navigateur.
+- `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` — installation sur Android et fonctionnement hors ligne.
 - `README.md` — cette notice.
