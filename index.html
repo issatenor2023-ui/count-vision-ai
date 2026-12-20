@@ -19,7 +19,7 @@ main{max-width:900px;margin:auto;padding:20px 14px 40px}.head{display:flex;justi
 <div class="actions"><button id="analyze" disabled>Analyser et compter</button><button class="secondary" id="reset">Réinitialiser</button></div>
 <div class="status" id="status" aria-live="polite">En attente des deux photos et de la sélection de l'échantillon.</div>
 <section class="result" id="result"><div class="stats"><div class="stat"><div class="muted">Objets trouvés</div><div class="number" id="total">0</div></div><div class="stat"><div class="muted">Échantillon</div><b id="sampleLabel">Article de référence</b></div></div><div class="card" style="margin-top:12px"><h2>Résultat avec repères</h2><div class="canvasbox"><canvas id="output"></canvas></div></div><p class="hint warning">Cette version effectue une recherche de ressemblance visuelle en niveaux de gris et à plusieurs tailles. Elle convient surtout aux objets photographiés sous un angle proche. Ce n'est pas encore un modèle IA universel : vérifiez les cadres, notamment si les objets se chevauchent ou changent fortement d'orientation.</p></section>
-<div class="footer">Traitement local dans le navigateur · Aucune image envoyée à un serveur.</div>
+<div class="footer">Traitement local dans le navigateur · Aucune image envoyée à un serveur.<br><a href="presentation.html" style="color:#39d18a;text-decoration:none;font-weight:700">Présentation officielle de l'application →</a></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
