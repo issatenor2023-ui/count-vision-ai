@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COUNT VISION AI — Présentation officielle</title>
+<meta name="description" content="COUNT VISION AI : application intelligente de comptage visuel à partir d'une photo et d'un échantillon de référence.">
+<style>
+:root{--bg:#08110d;--panel:#13231c;--panel2:#0d1914;--green:#39d18a;--green2:#20ed8e;--muted:#aec0b6;--line:#2a4438;--white:#f4faf6;--amber:#ffd58b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 85% -10%,#1a3a2c 0%,transparent 60%),linear-gradient(160deg,#08110d,#102019 60%,#0a1510);color:var(--white);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:var(--green)}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(8,17,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.3px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--green);color:#082116;display:grid;place-items:center;font-size:22px;font-weight:900}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#082116;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:11px;font-size:14px;white-space:nowrap}
+.cta:hover{filter:brightness(1.08)}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--green);border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 14px}
+.hero{padding:64px 0 40px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:18px 0 16px;letter-spacing:-.5px}
+.hero h1 span{color:var(--green)}
+.hero p{max-width:760px;color:var(--muted);font-size:18px;margin:0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.toc a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 13px}
+.toc a:hover{color:var(--white);border-color:var(--green)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.secnum{font-size:13px;font-weight:800;letter-spacing:1.6px;color:var(--green);text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,34px);margin:6px 0 18px;letter-spacing:-.2px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:22px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(57,209,138,.14);color:var(--green);font-weight:900;margin-bottom:12px}
+.step h3{font-size:17px;margin:0 0 6px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tag{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px rgba(57,209,138,.15)}
+.tag small{display:block;font-weight:400;color:var(--muted);font-size:13px;line-height:1.35}
+.checks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.checks li{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px 13px 44px;position:relative}
+.checks li::before{content:"";position:absolute;left:15px;top:17px;width:16px;height:9px;border-left:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+.note{border-left:4px solid var(--amber);background:rgba(255,213,139,.07);border-radius:0 14px 14px 0;padding:16px 18px;color:#f4e7cd;font-size:15px}
+.note b{color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px;padding:0;list-style:none}
+.chips li{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--white)}
+.future{counter-reset:f;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.future li{counter-increment:f;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 16px 13px 54px;position:relative}
+.future li::before{content:counter(f);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;background:rgba(57,209,138,.14);color:var(--green);font-weight:900;font-size:14px;display:grid;place-items:center}
+.closing{margin:26px 0 10px;padding:36px 26px;border-radius:22px;background:linear-gradient(135deg,#123527,#0c1c15);border:1px solid #2f5a44;text-align:center}
+.closing h2{margin:0 0 10px;color:var(--green);font-size:clamp(24px,4vw,38px)}
+.closing p{max-width:720px;margin:auto;color:#d6e6dd}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
+footer a:hover{color:var(--white)}
+@media(max-width:780px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.checks{grid-template-columns:1fr}.hero{padding:44px 0 28px}}
+@media(max-width:460px){.g4{grid-template-columns:1fr}.brand small{display:none}}
+@media print{body{background:#fff;color:#111}header.top{position:static}.cta,.toc{display:none}.card,.tag,.checks li,.future li,.closing{background:#fff;border-color:#bbb;color:#111}.muted,.step p,.closing p{color:#333}a{color:#111}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><div class="logo">◎</div><div>COUNT VISION AI</div></div>
+  <a class="cta" href="./index.html">Ouvrir l'application →</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="badge">Présentation officielle de l'application</span>
+    <h1>Photographier, détecter et <span>compter</span> intelligemment.</h1>
+    <p><b>COUNT VISION AI</b> est une application intelligente de comptage visuel qui permet de compter automatiquement des objets et des articles à partir de photographies, en utilisant un échantillon de référence et des techniques de vision par ordinateur.</p>
+    <nav class="toc" aria-label="Sommaire">
+      <a href="#objectif">1 · Objectif</a><a href="#fonctions">2 · Fonctionnalités</a><a href="#domaines">3 · Domaines</a><a href="#avantages">4 · Avantages</a><a href="#technologies">5 · Technologies</a><a href="#vision">6 · Vision future</a>
+    </nav>
+  </div>
+
+  <section id="objectif">
+    <div class="secnum">01</div><h2>Objectif de l'application</h2>
+    <div class="card"><p style="margin:0">L'objectif est de simplifier et d'accélérer le comptage des articles sans avoir à les compter manuellement.</p>
+    <p class="muted" style="margin:10px 0 0">L'utilisateur prend ou importe une photo d'un objet modèle, puis importe une autre photo contenant plusieurs objets. L'application recherche les objets ressemblant à l'échantillon et propose un nombre total.</p></div>
+  </section>
+
+  <section id="fonctions">
+    <div class="secnum">02</div><h2>Fonctionnalités principales</h2>
+    <div class="grid g4">
+      <div class="card step"><div class="n">1</div><h3>Sélection d'un échantillon</h3><p>L'utilisateur sélectionne un objet de référence sur une photographie.</p></div>
+      <div class="card step"><div class="n">2</div><h3>Importation de la photo à analyser</h3><p>L'application reçoit une image contenant plusieurs articles.</p></div>
+      <div class="card step"><div class="n">3</div><h3>Détection automatique</h3><p>Le moteur de vision recherche les objets similaires et les encadre.</p></div>
+      <div class="card step"><div class="n">4</div><h3>Résultat du comptage</h3><p>L'application affiche le nombre d'objets détectés et leur position sur la photo.</p></div>
+    </div>
+  </section>
+
+  <section id="domaines">
+    <div class="secnum">03</div><h2>Domaines d'utilisation</h2>
+    <div class="tags">
+      <div class="tag"><i></i><span>Commerce<small>Compter les produits et marchandises.</small></span></div>
+      <div class="tag"><i></i><span>Magasins<small>Contrôler les stocks.</small></span></div>
+      <div class="tag"><i></i><span>Industrie<small>Compter les pièces et composants.</small></span></div>
+      <div class="tag"><i></i><span>Électricité<small>Compter les prises, interrupteurs et équipements.</small></span></div>
+      <div class="tag"><i></i><span>Agriculture<small>Compter les fruits et légumes.</small></span></div>
+      <div class="tag"><i></i><span>Bâtiment<small>Compter les matériaux et accessoires.</small></span></div>
+      <div class="tag"><i></i><span>Logistique<small>Faciliter les inventaires.</small></span></div>
+    </div>
+  </section>
+
+  <section id="avantages">
+    <div class="secnum">04</div><h2>Avantages</h2>
+    <ul class="checks">
+      <li>Gain de temps.</li>
+      <li>Réduction des erreurs de comptage manuel.</li>
+      <li>Utilisation simple depuis un téléphone Android.</li>
+      <li>Comptage à partir d'une photographie.</li>
+      <li>Résultats visuels avec encadrement des objets.</li>
+      <li>Possibilité de traiter différentes catégories d'articles.</li>
+    </ul>
+  </section>
+
+  <section id="technologies">
+    <div class="secnum">05</div><h2>Technologies</h2>
+    <p class="muted">La version prototype utilise :</p>
+    <ul class="chips"><li>HTML, CSS et JavaScript</li><li>Vision par ordinateur</li><li>Comparaison visuelle d'échantillons</li><li>Interface adaptée aux téléphones Android</li><li>Hébergement possible avec GitHub Pages</li></ul>
+    <div class="note"><b>Important :</b> le prototype actuel utilise une comparaison de similitude visuelle. Il ne dispose pas encore d'un modèle d'intelligence artificielle universel entraîné pour reconnaître tous les types d'objets.</div>
+  </section>
+
+  <section id="vision">
+    <div class="secnum">06</div><h2>Vision future du projet</h2>
+    <p class="muted">L'évolution de COUNT VISION AI pourrait intégrer :</p>
+    <ol class="future">
+      <li>Reconnaissance automatique de différents types d'objets.</li>
+      <li>Comptage de produits même lorsqu'ils sont partiellement cachés.</li>
+      <li>Détection de plusieurs catégories sur une même photo.</li>
+      <li>Utilisation directe de la caméra du téléphone.</li>
+      <li>Historique des comptages.</li>
+      <li>Exportation des résultats vers Excel et PDF.</li>
+      <li>Fonctionnement hors connexion.</li>
+    </ol>
+    <div class="closing">
+      <h2>COUNT VISION AI</h2>
+      <p><b>Photographier, détecter et compter intelligemment.</b><br>L'ambition est de faire de cette application un outil pratique de comptage utilisable dans le commerce, l'industrie, l'agriculture et la vie quotidienne.</p>
+      <p style="margin-top:18px"><a class="cta" href="./index.html">Essayer l'application →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div>© COUNT VISION AI · Version autonome — traitement local dans le navigateur.</div>
+  <div><a href="./index.html">Application</a> · <a href="https://github.com/issatenor2023-ui/count-vision-ai">Dépôt GitHub</a></div>
+</div></footer>
+</body>
+</html>
