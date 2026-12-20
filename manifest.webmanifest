@@ -1,0 +1,19 @@
+{
+  "name": "Compteur IA — COUNT VISION AI",
+  "short_name": "Compteur IA",
+  "description": "Compter automatiquement des objets à partir d'une photo et d'un échantillon de référence, directement dans le navigateur.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08110d",
+  "theme_color": "#39d18a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Présentation officielle", "url": "./presentation.html", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
